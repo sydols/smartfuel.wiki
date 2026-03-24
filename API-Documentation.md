@@ -23,7 +23,7 @@ This endpoint converts user-provided addresses or PlacePicker selections (e.g., 
 
 **Response Format**
 * **Body**:
-> The API returns a JSON object containing an array of results. Below is a partial example focusing on the specific geometry data extracted by the app's apiResultLatLng logic:
+The API returns a JSON object containing an array of results. Below is a partial example focusing on the specific geometry data extracted by the app's apiResultLatLng logic:
 `{
   "results": [
     {
@@ -70,7 +70,7 @@ This endpoint retrieves a list of gas stations relative to the coordinates along
 
 **Response Format**
 * **Body**:
-> The API returns a JSON object with a results array containing station details. Below is an example of the data parsed by the app to create the UI cards:
+The API returns a JSON object with a results array containing station details. Below is an example of the data parsed by the app to create the UI cards:
 `{
   "results": [
     {
