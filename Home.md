@@ -1,44 +1,19 @@
-A. Overview
-* Project name:
-* Purpose: Provide a high-level overview of the project, including its goals and objectives.
-* Brief description:
-* Main features:
-* Technologies used (e.g., Dart/Flutter, FlutterFlow, Firestore, Firebase):
+**Project name**: SmartFuel
 
-B. Architecture
-* Purpose: Detail the structure and components of the app, both frontend and backend.
-* Architecture Diagram. Visual representation of the system architecture, showing the interaction between different components.
-* Frontend Architecture. Overview of the frontend structure, major components, and libraries used.
-* Backend Architecture.  Overview of the backend structure, including the server, database, and third-party services.
+**Purpose**: To help drivers easily locate and navigate to gas stations around them and along their routes, eliminating the need to detour or search blindly while on the road. The objective is to provide a seamless, interactive experience that bridges the gap between route planning and real-time point-of-interest selection.
 
-C. UX Flow
-* Purpose: Describe the user experience flow, including the navigation and interaction within the app.
-* Wireframes: Visual sketches of each app screen.
-* App Screen Flow: Flowchart showing the sequence of user interactions and transitions between screens.
+**Brief description**: SmartFuel is a dynamic mobile application that allows users to input their location and find the nearest gas stations in their area as well as input their destination to generate a custom travel route. The app then automatically identifies and plots gas stations along that specific path. Users can interact with a split-screen interface featuring a live map and a synchronized list of station cards. Users can seamlessly launch native turn-by-turn navigation to their chosen gas stop along the way to their final destination.
 
-D. Database Schema
-* Purpose: Detail the structure of the Firestore database used in the app.
-* Database Diagram. Visual representation of the collections and documents.
-* Collections and Documents. Description of each collection and the structure of its documents.
-* Fields and Data Types. Details of the fields within each document, including data types and any relationships between collections.
-* JSON Schema. 305Soft standard JSON schema
+**Main features**:
+* Nearby Search: A list and map view are generated displaying gas stations in a ten mile radius of the user's current location.
+* Custom Route Mapping: Users can define specific start and end waypoints to generate an accurate travel path.
+* Interactive Spatial UI: A split-screen design featuring a dynamic Google Map and a custom ListView of station cards that synchronize perfectly.
+* Smart Map Viewport: The map automatically calculates geographic bounds and dynamic zoom levels based on route coordinates to perfectly frame the user's journey.
+* One-Tap Navigation: Station cards generate dynamic Google Maps URLs to instantly launch native turn-by-turn directions.
+* User Management: Secure user authentication with Firebase, including custom logic for post-login events (like prompting for app ratings).
 
-E. Metrics
-* Metrics description - HEART framework
-* Metrics collection (formerly __METRICS.md__)
-
-F. API Documentation
-* Purpose: Document the Web APIs and your own cloud functions used by the app, including endpoints, request methods, and data formats.
-* API Endpoints: List of API endpoints with descriptions of their purpose.
-* Request and Response Formats: Details of the expected request and response formats, including headers, parameters, and body content. If JSON is used, then provide the JSON schema.
-* Authentication: Description of any authentication mechanisms used (e.g. API keys and how they are managed).
-
-G. Backend Services
-* Purpose: Detail the configuration and usage of various services integrated into the app.
-* Authentication. Configuration and usage of Authentication, including the authentication method(s) used (e.g. email/password, Google, Facebook, etc) any custom rules or integrations
-* Cloud Functions.  Overview of Cloud Functions used, their triggers, code, code documentation, and deployment
-* Database Security. Describe database security rules and how/where they are set.
-* Metrics/Analytics.  Describe how all metrics are collected referring to specific services on the backend (e.g. Firebase Analytics).
-* A/B Testing. Describe any A/B tests you have set up including what is being tested and the metrics used to evaluate.
-* Remote Configuration. If Remote Configuration is used with your app, then describe the configurations controlled by it and the typical instances in which a component would be updated.
-* List and describe any other services you used (e.g. Firebase messaging)
+**Technologies used**:
+* FlutterFlow (Visual Builder & State Management)
+* Firebase Authentication & Cloud Firestore
+* Google Maps API (Mapping & Interactive Markers)
+* Geocoding / Places API (Coordinate extraction and route resolution)
