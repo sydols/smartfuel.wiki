@@ -1,8 +1,10 @@
 **Project name**: SmartFuel
 
-**Purpose**: To help drivers easily locate and navigate to gas stations around them and along their routes, eliminating the need to detour or search blindly while on the road. The objective is to provide a seamless, interactive experience that bridges the gap between route planning and real-time point-of-interest selection.
+**Goal**: SmartFuel aims to help drivers—including gasoline, electric, and hybrid vehicle owners—easily locate and navigate to the most optimal refueling and charging stations nearby or directly along their specific travel routes.
 
-**Brief description**: SmartFuel is a dynamic mobile application that allows users to input their location and find the nearest gas stations in their area as well as input their destination to generate a custom travel route. The app then automatically identifies and plots gas stations along that specific path. Users can interact with a split-screen interface featuring a live map and a synchronized list of station cards. Users can seamlessly launch native turn-by-turn navigation to their chosen gas stop along the way to their final destination.
+**Objectives:** The objective of SmartFuel is to eliminate the need to detour or search blindly while on the road, reduce EV range anxiety, and provide a seamless, interactive experience that bridges the gap between trip planning and real-time point-of-interest selection to maximize savings.
+
+**Description**: SmartFuel is a dynamic mobile application that empowers users to make informed travel decisions effortlessly. Users can find the nearest energy stations within a 10-mile radius of their location, or generate custom travel routes with relevant stations plotted directly along their path. By supporting both traditional gas stations and EV charging stations in a unified, synchronized interface, the app allows commuters to compare prices, check charger types, and launch turn-by-turn navigation to their chosen stop with a single tap.
 
 **Main features**:
 * Nearby Search: A list and map view are generated displaying gas stations in a ten mile radius of the user's current location.
