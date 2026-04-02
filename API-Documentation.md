@@ -288,7 +288,7 @@ The API returns a JSON object containing an array of calculated routes.
       "distanceMeters": 771,
       "duration": "139s",
       "polyline": {
-        "encodedPolyline": "kpkcFhichV\`O@lA?JGDoBFk@Bo@CYZwM}E?"
+        "encodedPolyline": "kpkcFhichV&#96;O@lA?JGDoBFk@Bo@CYZwM}E?"
       }
     }
   ]
