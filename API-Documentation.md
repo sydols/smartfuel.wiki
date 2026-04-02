@@ -1,4 +1,4 @@
-**Purpose**: Document the Web APIs utilized by SmartFuel to handle geolocation, route generation, and point-of-interest (gas station) retrieval, including endpoints, request methods, and data formats.
+**Purpose**: Document the Web APIs utilized by SmartFuel to handle geolocation, route generation, and point-of-interest (gas station and EV charger) retrieval, including endpoints, request methods, and data formats.
 
 1. ## Google Maps Geocoding API
 **Base URL**:
@@ -23,7 +23,7 @@ This endpoint converts user-provided addresses or PlacePicker selections (e.g., 
 
 **Response Format**
 * **Body**:
-The API returns a JSON object containing an array of results. Below is a partial example focusing on the specific geometry data extracted by the app's apiResultLatLng logic:
+The API returns a JSON object containing an array of results.
 
 `{
   "results": [
@@ -138,9 +138,9 @@ The API returns a JSON object containing an array of results. Below is a partial
 }`
 
 **JSON Paths**
-* `$.results[0].geometry.location.lat`: TBD
-* `$.results[0].geometry.location.lng`: TBD
-* `$.results[0].formatted_address`: TBD
+* `$.results[0].geometry.location.lat`: Extracts the latitude to be stored in the app's coordinate state.
+* `$.results[0].geometry.location.lng`: Extracts the longitude to be stored in the app's coordinate state.
+* `$.results[0].formatted_address`: Extracts the standardized human-readable address for UI display.
 
 2. ## Google Places API
 **Base URL**:
@@ -153,22 +153,25 @@ The API returns a JSON object containing an array of results. Below is a partial
 `https://places.googleapis.com/v1/places:searchNearby`
 
 **Request Method**:
-`GET`
+`POST`
 
 **Purpose**:
-This endpoint retrieves a list of gas stations relative to the coordinates along the commuter's generated route. This data populates the finalStationsList JSON array used to build the dynamic ListView cards and the map pins.
+This endpoint retrieves a list of gas stations and EV charging stations relative to the coordinates along the commuter's generated route. This data populates the finalStationsList JSON array used to build the dynamic ListView cards and the map pins.
 
 **Request Format**
+* **Headers**:
+* * `Content-Type: application/json`: 
+* * `X-Goog-Api-Key`
+* * `X-Goog-FieldMask: places.displayName,places.formattedAddress`(Restricts the response to only necessary data to save bandwidth).
 * **Parameters**:
 * * `lat`: The latitude around which to retrieve place information.
 * * `lng`: The longitude around which to retrieve place information.
 * * `radius`: Distance (in meters) within which to return results.
-* * `type`: Set to gas_station to filter the points of interest.
-* * `resultCount`:
-
+* * `type`: Array containing strings like `gas_station` or `electric_vehicle_charging_station` to filter the points of interest.
+* * `resultCount`: Integer limiting the maximum number of stations returned.
 **Response Format**
 * **Body**:
-The API returns a JSON object with a results array containing station details. Below is an example of the data parsed by the app to create the UI cards:
+The API returns a JSON object with a places array containing station details.
 
 `{
   "places": [
@@ -246,11 +249,11 @@ The API returns a JSON object with a results array containing station details. B
 }`
 
 **JSON Paths**
-* `$.places[:].formattedAddress`: TBD
-* `$.places[:].displayName.text`: TBD
-* `$.places`: TBD
+* `$.places[:].formattedAddress`: The physical address string of the station.
+* `$.places[:].displayName.text`: The name or brand of the station (e.g., "ChargePoint Charging Station").
+* `$.places`: The root array used to generate the list of stations.
 
-1. ## Google Maps Route API
+3. ## Google Maps Route API
 **Base URL**:
 `https://maps.googleapis.com`
 
@@ -264,51 +267,20 @@ The API returns a JSON object with a results array containing station details. B
 `POST`
 
 **Purpose**:
-This endpoint converts user-provided addresses or PlacePicker selections (e.g., starting point and destination) into exact geographic coordinates (Latitude and Longitude). This data is essential for plotting the initial route boundaries and setting the camera viewport.
+This endpoint calculates the most efficient driving path between the user's origin and destination. It returns distance, estimated travel time, and the encoded polyline string required to draw the visual route line on the Google Map widget.
 
 **Request Format**
+* **Headers**:
+* * `Content-Type: application/json`
+* * `X-Goog-Api-Key`
+* * `X-Goog-FieldMask: routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline`
 * **Parameters**:
-* * `originLat`: TBD
-* * `originLng`: TBD
-* * `destLat`: TBD
-* * `destLng`: TBD
-
-**Body**
-
-`
-{
-  "origin":{
-    "location":{
-      "latLng":{
-        "latitude": <originLat>,
-        "longitude": <originLng>
-      }
-    }
-  },
-  "destination":{
-    "location":{
-      "latLng":{
-        "latitude": <destLat>,
-        "longitude": <destLng>
-      }
-    }
-  },
-  "travelMode": "DRIVE",
-  "routingPreference": "TRAFFIC_AWARE",
-  "computeAlternativeRoutes": false,
-  "routeModifiers": {
-    "avoidTolls": false,
-    "avoidHighways": false,
-    "avoidFerries": false
-  },
-  "languageCode": "en-US",
-  "units": "METRIC"
-}
-`
+* * `originLat`/`originLng`: The exact starting coordinates.
+* * `destLat`/`destLng`: The exact destination coordinates.
 
 **Response Format**
 * **Body**:
-The API returns a JSON object containing an array of results. Below is a partial example focusing on the specific geometry data extracted by the app's apiResultLatLng logic:
+The API returns a JSON object containing an array of calculated routes.
 
 `{
   "routes": [
@@ -323,63 +295,276 @@ The API returns a JSON object containing an array of results. Below is a partial
 }`
 
 **JSON Paths**
-* `$.routes`: TBD
-* `$.routes[:].distanceMeters`: TBD
-* `$.routes[:].duration`: TBD
-* `$.routes[:].polyline`: TBD
-* `$.routes[:].polyline.encodedPolyline`: TBD
+* `$.routes`: The main array of calculated route options.
+* `$.routes[:].distanceMeters`: The total driving distance in meters (used to calculate trip logic).
+* `$.routes[:].duration`: The estimated travel time factoring in traffic.
+* `$.routes[:].polyline.encodedPolyline`: The complex string parsed by the Google Maps widget to draw the route path.
 
-1. ## Gas Station API
+4. ## Gas Station API
 **Base URL**:
-`https://sheetdb.io/api/v1/c7guhz7axvu87`
+`https://sheetdb.io/api`
 
 **Endpoint**:
-`/maps/api/geocode/json`
+`/v1/c7guhz7axvu87`
 
 **Full Path**:
-`https://maps.googleapis.com/maps/api/geocode/json`
+`https://sheetdb.io/api/v1/c7guhz7axvu87`
 
 **Request Method**:
 `GET`
 
 **Purpose**:
-This endpoint converts user-provided addresses or PlacePicker selections (e.g., starting point and destination) into exact geographic coordinates (Latitude and Longitude). This data is essential for plotting the initial route boundaries and setting the camera viewport.
+This endpoint retrieves real-time and historical pricing data for gas stations and EV chargers. It acts as SmartFuel's pricing database, allowing the app to detect price changes and display accurate fuel costs (Regular, Midgrade, Premium, Diesel, or kWh rates) to the user.
 
 **Request Format**
-* **Parameters**:
-* * `address`: A string representing the location entered by the user (e.g., "Providence, RI")
-* * `key`: Google Cloud API Key
+* **Headers**: None Required
+* **Parameters**: None Required
 
 **Response Format**
 * **Body**:
-The API returns a JSON object containing an array of results. Below is a partial example focusing on the specific geometry data extracted by the app's apiResultLatLng logic:
+The API returns a JSON array of objects representing individual stations and their current metrics:
 
-`{
-  "results": [
-    {
-      "formatted_address": "Providence, RI, USA",
-      "geometry": {
-        "location": {
-          "lat": 41.8239891,
-          "lng": -71.4128343
-        },
-        "location_type": "APPROXIMATE"
-      },
-      "place_id": "ChIJ1-PEA2m55DkRCVv3wX48rXU"
-    }
-  ],
-  "status": "OK"
-}`
+`[
+  {
+    "station": "Kingston Convenience Mart",
+    "address": "2360 Kingstown Rd",
+    "city": "Kingston",
+    "state": "RI",
+    "postalCode": "02881",
+    "regularPrice": "3.89",
+    "midgradePrce": "4.09",
+    "premiumPrice": "4.49",
+    "dieselPrice": "5.79",
+    "previousRegularPrice": "3.89"
+  },
+  {
+    "station": "Mobil",
+    "address": "3411 Kingstown Rd",
+    "city": "West Kingston",
+    "state": "RI",
+    "postalCode": "02892",
+    "regularPrice": "3.79",
+    "midgradePrce": "3.99",
+    "premiumPrice": "4.39",
+    "dieselPrice": "5.69",
+    "previousRegularPrice": "3.79"
+  },
+  {
+    "station": "Mobil",
+    "address": "227 Old Tower Hill Rd",
+    "city": "Wakefield",
+    "state": "RI",
+    "postalCode": "02879",
+    "regularPrice": "3.89",
+    "midgradePrce": "4.39",
+    "premiumPrice": "4.89",
+    "dieselPrice": "5.59",
+    "previousRegularPrice": "3.89"
+  },
+  {
+    "station": "Alltown",
+    "address": "3079 Tower Hill Rd",
+    "city": "South Kingstown",
+    "state": "RI",
+    "postalCode": "02879",
+    "regularPrice": "3.85",
+    "midgradePrce": "4.35",
+    "premiumPrice": "4.85",
+    "dieselPrice": "5.49",
+    "previousRegularPrice": "3.85"
+  },
+  {
+    "station": "CITGO",
+    "address": "171 Old Tower Hill Rd",
+    "city": "Wakefield",
+    "state": "RI",
+    "postalCode": "02879",
+    "regularPrice": "3.94",
+    "midgradePrce": "4.74",
+    "premiumPrice": "4.94",
+    "dieselPrice": "5.89",
+    "previousRegularPrice": "3.94"
+  },
+  {
+    "station": "Wakefield Service",
+    "address": "186 Main St",
+    "city": "Wakefield",
+    "state": "RI",
+    "postalCode": "02879",
+    "regularPrice": "3.99",
+    "midgradePrce": "4.49",
+    "premiumPrice": "4.89",
+    "dieselPrice": "5.49",
+    "previousRegularPrice": "3.99"
+  },
+  {
+    "station": "Shell",
+    "address": "88 Point Judith Rd",
+    "city": "Narragansett",
+    "state": "RI",
+    "postalCode": "02882",
+    "regularPrice": "3.75",
+    "midgradePrce": "4.02",
+    "premiumPrice": "4.88",
+    "dieselPrice": "5.55",
+    "previousRegularPrice": "3.75"
+  },
+  {
+    "station": "Cumberland Farms",
+    "address": "865 Point Judith Rd",
+    "city": "Narragansett",
+    "state": "RI",
+    "postalCode": "02882",
+    "regularPrice": "3.72",
+    "midgradePrce": "4.25",
+    "premiumPrice": "4.81",
+    "dieselPrice": "5.45",
+    "previousRegularPrice": "3.72"
+  },
+  {
+    "station": "Speedway",
+    "address": "1820 Boston Neck Rd",
+    "city": "North Kingstown",
+    "state": "RI",
+    "postalCode": "02874",
+    "regularPrice": "3.74",
+    "midgradePrce": "4.39",
+    "premiumPrice": "4.74",
+    "dieselPrice": "5.39",
+    "previousRegularPrice": "3.74"
+  },
+  {
+    "station": "One Energy",
+    "address": "2949 Tower Hill Rd",
+    "city": "Wakefield",
+    "state": "RI",
+    "postalCode": "02879",
+    "regularPrice": "3.86",
+    "midgradePrce": "4.36",
+    "premiumPrice": "4.91",
+    "dieselPrice": "5.63",
+    "previousRegularPrice": "3.86"
+  },
+  {
+    "station": "ChargePoint Charging Station",
+    "address": "36 W Alumni Ave",
+    "city": "Kingston",
+    "state": "RI",
+    "postalCode": "02881",
+    "regularPrice": "0.28",
+    "midgradePrce": "",
+    "premiumPrice": "",
+    "dieselPrice": "",
+    "previousRegularPrice": "0.28"
+  },
+  {
+    "station": "ChargePoint Charging Station",
+    "address": "35 Campus Ave",
+    "city": "Kingston",
+    "state": "RI",
+    "postalCode": "02881",
+    "regularPrice": "0.28",
+    "midgradePrce": "",
+    "premiumPrice": "",
+    "dieselPrice": "",
+    "previousRegularPrice": "0.28"
+  },
+  {
+    "station": "ChargePoint Charging Station",
+    "address": "Cooperative Extension Education Center, E Alumni Ave",
+    "city": "Kingston",
+    "state": "RI",
+    "postalCode": "02881",
+    "regularPrice": "0.28",
+    "midgradePrce": "",
+    "premiumPrice": "",
+    "dieselPrice": "",
+    "previousRegularPrice": "0.28"
+  },
+  {
+    "station": "ChargePoint Charging Station",
+    "address": "75 Briar Ln",
+    "city": "Kingston",
+    "state": "RI",
+    "postalCode": "02881",
+    "regularPrice": "0.28",
+    "midgradePrce": "",
+    "premiumPrice": "",
+    "dieselPrice": "",
+    "previousRegularPrice": "0.28"
+  },
+  {
+    "station": "EV Connect Charging Station",
+    "address": "2909 Tower Hill Rd",
+    "city": "Saunderstown",
+    "state": "RI",
+    "postalCode": "02874",
+    "regularPrice": "0.39",
+    "midgradePrce": "",
+    "premiumPrice": "",
+    "dieselPrice": "",
+    "previousRegularPrice": "0.39"
+  },
+  {
+    "station": "EV Connect Charging Station",
+    "address": "399 Main St",
+    "city": "Wakefield",
+    "state": "RI",
+    "postalCode": "02879",
+    "regularPrice": "0.39",
+    "midgradePrce": "",
+    "premiumPrice": "",
+    "dieselPrice": "",
+    "previousRegularPrice": "0.39"
+  },
+  {
+    "station": "ChargePoint Charging Station",
+    "address": "315 Main St",
+    "city": "South Kingstown",
+    "state": "RI",
+    "postalCode": "02879",
+    "regularPrice": "0.39",
+    "midgradePrce": "",
+    "premiumPrice": "",
+    "dieselPrice": "",
+    "previousRegularPrice": "0.39"
+  },
+  {
+    "station": "ChargePoint Charging Station",
+    "address": "870 Ocean Rd",
+    "city": "Narragansett",
+    "state": "RI",
+    "postalCode": "02882",
+    "regularPrice": "0.39",
+    "midgradePrce": "",
+    "premiumPrice": "",
+    "dieselPrice": "",
+    "previousRegularPrice": "0.39"
+  }
+]`
 
 **JSON Paths**
-* `$.results[0].geometry.location.lat`: TBD
-* `$.results[0].geometry.location.lng`: TBD
+* `$[:].station`: The brand or name of the station.
+* `$[:].address`,`$[:].city`,`$[:].state`,`$[:].postalCode`: Location identifiers used to match prices to the Places API results.
+* `$[:].regularPrice`: Current cost of regular gasoline.
+* `$[:].midgradePrice`: Current cost of midgrade gasoline.
+* `$[:].premiumPrice`: Current cost of premium gasoline.
+* `$[:].diselPrice`: Current cost of diesel fuel.
+* `$[:].previousRegularPrice`: Historical price data used by the app to log and display recent price fluctuations.
+
+##Request and Response Formats Summary
+* **Request Headers**: Google's newer APIs (Places API v1 and Routes API v2) mandate `POST` requests and heavily rely on `X-Goog-FieldMask` headers to selectively return data.
+* **Request Bodies**: Dynamic variables (like coordinates and user-selected types) are injected into structured JSON bodies before being sent to Google and SheetDB endpoints.
+* **Response Bodies**: All APIs return structured JSON. FlutterFlow's native JSON Path extraction is used extensively to map specific nodes (like `$.routes[:].polyline`) directly to Page States and UI elements.
 
 ## Authentication
-**Google Maps APIs**
-Authentication is handled via a Google Cloud API Key passed as a URL parameter (`?key=YOUR_API_KEY`).
-* **Security Management**: In production, these API keys are restricted within the Google Cloud Console. Restrictions are applied by application type (e.g., Android package name and SHA-1 certificate fingerprint, or iOS Bundle ID) to prevent unauthorized quota usage or theft of the key by third parties.
+**Google Maps APIs (Geocoding, Places, Routes):**
+Authentication is handled via a Google Cloud API Key. For `GET` requests, it is passed as a URL parameter (`?key=YOUR_API_KEY`). For `POST` requests, it is passed in the header (`X-Goog-Api-Key`).
+* **Security Management**: In production, these API keys are strictly restricted within the Google Cloud Console. Restrictions are applied by application type (e.g., Android package name and SHA-1 certificate fingerprint, or iOS Bundle ID) to prevent unauthorized quota usage or theft of the key by third parties.
+
+**SheetDB API**:
+Currently accessed as a public read-only endpoint for prototype data retrieval.
 
 **Firebase Auth (Backend)**:
-While not an endpoint called manually via JSON, user authentication within the app is managed by the standard Firebase Auth SDK. Read/write operations to the Firestore database (like updating a user's `login_count`) are secured via Firestore Security Rules, requiring a valid authenticated session token.
+While not an endpoint called manually via JSON, user authentication within the app is managed by the standard Firebase Auth SDK. Read/write operations to the Firestore database (like updating a user's `login_count` or saving favorite stations) are secured via Firestore Security Rules, requiring a valid authenticated session token.
 
