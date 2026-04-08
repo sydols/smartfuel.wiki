@@ -1,4 +1,4 @@
-### A. Overview
+### Overview
 
 **Project name:** SmartFuel
 
