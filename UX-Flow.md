@@ -1,5 +1,73 @@
-Purpose: Describe the user experience flow, including the navigation and interaction within the app.
+# UX Flow
 
-Wireframes: Visual sketches of each app screen.
+### Purpose
+The purpose of the UX Flow section is to provide a clear, structured outline of how drivers will interact with the SmartFuel app. This document details the sequence of actions a user takes—from authentication to launching turn-by-turn navigation—ensuring a seamless and intuitive experience. By outlining the navigation paths, edge cases (such as the Firebase Authentication redirect), and screen transitions, this UX flow bridges the gap between the UI design in FlutterFlow and the complex API data merges happening in the background.
 
-App Screen Flow: Flowchart showing the sequence of user interactions and transitions between screens.
+---
+
+### Wireframes & App Screens
+*(Note: Visual sketches and high-fidelity mockups of the following screens are maintained in Figma/FlutterFlow.)*
+
+**Authentication Flow**
+* **Login Screen:** Default entry point for unauthenticated users.
+* **Sign Up Screen:** Secure account creation via email and password.
+* **Vehicle Preference / Onboarding:** Quick selection for Fuel Type (Gasoline, EV, or Hybrid) to tailor search results.
+
+**Core Navigation**
+* **Home / Nearby Search Screen:** The default landing page post-login. Features a synchronized split-screen view with a dynamic Google Map on top and a ListView of station cards (within a 10-mile radius) below.
+* **Route Planning Screen:** Input interface for users to define "Start" and "Destination" waypoints for custom trips.
+* **On-Route Results Screen:** Similar split-screen to the Home page, but the map viewport automatically bounds to the generated route polyline, and the ListView strictly displays stations falling along that specific path.
+
+**Settings & Extras**
+* **Account / Settings Page:** User profile management, password resets, and updating default vehicle/energy preferences.
+* **Feedback Modal:** Post-login conditional popup asking users to rate their app experience.
+
+---
+
+### Navigation Structure
+
+**Primary Navigation (Bottom NavBar)**
+1. **Nearby (Home):** Instant 10-mile radius search.
+2. **Trip Route:** Custom start/end point routing.
+3. **Account:** Profile and vehicle preferences.
+
+**Session Flow (User Journey)**
+* **Start** → Auth Check (Redirect to **Login** if logged out)
+* **Login / Sign Up** → **Home (Nearby Search)**
+* **Home** → Toggle EV/Gas filters → Tap Station Card → Launch OS Turn-by-Turn Navigation
+* **Home** → Tap 'Trip Route' → **Route Planning Screen**
+* **Route Planning** → Enter Waypoints → **On-Route Results Screen**
+* **On-Route Results** → Scroll ListView (Map pans to selected station) → Tap Station Card → Launch OS Turn-by-Turn Navigation
+
+---
+
+### Component Integration & Interaction Flow
+
+**1. Authentication Flow**
+* **User Action:** Enters credentials on Login/Sign Up.
+* **Integration:** Firebase Authentication verifies the user. Cloud Firestore creates a new user document (if signing up) and updates the `login_count` tracker.
+* **Transition:** Redirects to the Home Screen.
+
+**2. Nearby Search Flow (Default Dashboard)**
+* **User Action:** Opens the app / navigates to Home.
+* **Integration:** * App requests device GPS location.
+  * Google Places API `searchNearby` is called using coordinates and a 10-mile radius limitation.
+  * SheetDB API is called for real-time pricing.
+  * Dart Custom Function (`buildStationJson`) merges the data and normalizes addresses.
+* **Transition:** Split-screen UI populates with distance-sorted station cards and mapped pins.
+
+**3. Custom Route Flow**
+* **User Action:** Enters a destination on the Route Planning screen.
+* **Integration:** * Google Geocoding API converts text addresses to coordinates.
+  * Google Routes API (v2) calculates the polyline path and travel time.
+  * Google Places & SheetDB APIs fetch stations precisely along that polyline.
+* **Transition:** Map viewport dynamically zooms to fit the entire route, and the ListView populates with on-route station cards.
+
+**4. One-Tap Navigation Trigger**
+* **User Action:** Taps a specific gas or charging station card in the ListView.
+* **Integration:** FlutterFlow native `Launch URL` action formats a dynamic Apple Maps or Google Maps deep link using the station's exact latitude and longitude.
+* **Transition:** SmartFuel minimizes, and the device's native GPS application opens with turn-by-turn directions initiated.
+
+---
+### App Screen Flowchart
+*[Insert flowchart diagram here illustrating the Session Flow paths detailed above]*
