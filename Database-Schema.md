@@ -29,8 +29,9 @@ Detail the structure of the Firestore database used in the SmartFuel app. This d
   "vehicle_type": "Gas"
 }
 ```
+---
 
-**Fields and Data Types**
+### Fields and Data Types
 **Users Collection**
 
 * **name (String):** The first name or full name of the user.
@@ -65,7 +66,6 @@ Detail the structure of the Firestore database used in the SmartFuel app. This d
 
 * **vehicle_type (String):** The user's primary vehicle type, used to filter map results (e.g., "Gas", "EV", "Hybrid").
 
-***
 
 **JSON Schema**
 This section displays the JSON schema of the documents within the Firestore following the 305Soft standard JSON schema format.
