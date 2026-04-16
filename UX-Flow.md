@@ -6,8 +6,15 @@ The purpose of the UX Flow section is to provide a clear, structured outline of 
 ---
 
 ### Wireframes & App Screens
-<img width="534" height="480" alt="Screenshot 2026-04-16 at 11 52 12 AM" src="https://github.com/user-attachments/assets/80e8bc21-ff02-45b1-a406-5255fdf2aeee" />
-
+<img width="193" height="429" alt="Screenshot 2026-04-16 at 11 57 51 AM" src="https://github.com/user-attachments/assets/65230aec-91df-497c-946d-99d0346e8b76" />
+<img width="194" height="430" alt="Screenshot 2026-04-16 at 11 58 06 AM" src="https://github.com/user-attachments/assets/1a053eb7-fac1-474b-89d2-9c0672eaa57e" />
+<img width="166" height="168" alt="Screenshot 2026-04-16 at 11 58 18 AM" src="https://github.com/user-attachments/assets/6091f5f3-dbb3-4b2f-9c54-61e45f9f48b1" />
+<img width="188" height="394" alt="Screenshot 2026-04-16 at 11 58 31 AM" src="https://github.com/user-attachments/assets/246870f5-2641-4883-9571-91ac68b7dff2" />
+<img width="185" height="397" alt="Screenshot 2026-04-16 at 11 58 48 AM" src="https://github.com/user-attachments/assets/266cd116-094f-4220-a996-8c59d3d8981a" />
+<img width="192" height="426" alt="Screenshot 2026-04-16 at 11 59 59 AM" src="https://github.com/user-attachments/assets/95b3504d-0471-4892-835a-58d8990eb623" />
+<img width="189" height="398" alt="Screenshot 2026-04-16 at 12 00 09 PM" src="https://github.com/user-attachments/assets/9badbade-f1b8-4535-8b01-b54d5b4566c8" />
+<img width="186" height="393" alt="Screenshot 2026-04-16 at 12 00 20 PM" src="https://github.com/user-attachments/assets/45128a4f-6476-4059-b980-6f51a1c355a4" />
+<img width="187" height="398" alt="Screenshot 2026-04-16 at 12 00 32 PM" src="https://github.com/user-attachments/assets/4eaa125a-cf04-4e9d-a9e7-0c8abcc0884e" />
 
 **Authentication Flow**
 * **Login Screen:** Default entry point for unauthenticated users.
@@ -71,4 +78,4 @@ The purpose of the UX Flow section is to provide a clear, structured outline of 
 
 ---
 ### App Screen Flowchart
-*[Insert flowchart diagram here illustrating the Session Flow paths detailed above]*
+<img width="534" height="480" alt="Screenshot 2026-04-16 at 11 52 12 AM" src="https://github.com/user-attachments/assets/80e8bc21-ff02-45b1-a406-5255fdf2aeee" />
