@@ -5,6 +5,7 @@ This document provides a comprehensive overview of the architecture of the Smart
 
 ### Architecture Diagram
 <img width="534" height="480" alt="Screenshot 2026-04-16 at 11 52 12 AM" src="https://github.com/user-attachments/assets/17ae6a1f-fd70-4257-9bf5-9118226c5b03" />
+
 ---
 
 ### Frontend Architecture
