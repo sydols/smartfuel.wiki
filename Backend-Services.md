@@ -52,7 +52,10 @@ Metrics are primarily collected using a combination of Firebase Analytics, Fireb
 
 ### A/B Testing
 
-No A/B testing is currently configured for the SmartFuel app.
+**Single-Tap Google Sign-Up (Android)**
+* **What is being tested:** A cohort of Android users is presented with a native "Sign in with Google" single-tap option during onboarding, rather than the standard email and password manual entry form. The goal is to determine if frictionless authentication improves the initial user funnel.
+* **Metrics used to evaluate:** * **Registration Rate (Adoption):** Comparing the percentage of users who successfully create an account in the control group (Email/Password) versus the variant group (Google Single-Tap).
+  * **Time to Complete:** Evaluating if the variant significantly reduces the time from `first_open` to reaching the Home Screen.
 
 ---
 
