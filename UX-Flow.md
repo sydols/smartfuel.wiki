@@ -6,7 +6,8 @@ The purpose of the UX Flow section is to provide a clear, structured outline of 
 ---
 
 ### Wireframes & App Screens
-*(Note: Visual sketches and high-fidelity mockups of the following screens are maintained in Figma/FlutterFlow.)*
+<img width="534" height="480" alt="Screenshot 2026-04-16 at 11 52 12 AM" src="https://github.com/user-attachments/assets/80e8bc21-ff02-45b1-a406-5255fdf2aeee" />
+
 
 **Authentication Flow**
 * **Login Screen:** Default entry point for unauthenticated users.
