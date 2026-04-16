@@ -4,8 +4,7 @@
 This document provides a comprehensive overview of the architecture of the SmartFuel app, detailing both the frontend and backend components. It highlights the structure, major components, libraries, third-party APIs, and tools used to ensure the app delivers a seamless, synchronized, and efficient navigation experience for commuters.
 
 ### Architecture Diagram
-*[Insert visual Architecture Diagram here]* *(The diagram should illustrate the flow of data: User inputs origin/destination in the FlutterFlow Frontend → requests are sent to Google Maps Routes/Geocoding APIs to draw the map path → a subsequent request is sent to Google Places API and the SheetDB Pricing API → Dart Custom Functions merge this data → the final mapped data is passed back to the UI's dynamic ListView and Map Pins, while Firebase handles the overarching user authentication and data persistence.)*
-
+<img width="534" height="480" alt="Screenshot 2026-04-16 at 11 52 12 AM" src="https://github.com/user-attachments/assets/17ae6a1f-fd70-4257-9bf5-9118226c5b03" />
 ---
 
 ### Frontend Architecture
