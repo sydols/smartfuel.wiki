@@ -2,7 +2,8 @@
 
 **Project name:** SmartFuel
 
-**Purpose:** * **Goal:** SmartFuel aims to help drivers (including gasoline, electric, and hybrid vehicle owners) easily locate and navigate to the most optimal refueling and charging stations nearby or directly along their specific travel routes. 
+**Purpose:** 
+* **Goal:** SmartFuel aims to help drivers (including gasoline, electric, and hybrid vehicle owners) easily locate and navigate to the most optimal refueling and charging stations nearby or directly along their specific travel routes. 
 * **Objectives:** The objective of SmartFuel is to eliminate the need to detour or search blindly while on the road, reduce EV range anxiety, and provide a seamless, interactive experience that bridges the gap between trip planning and real-time point-of-interest selection to maximize time and cost savings.
 
 **Brief description:** SmartFuel is a dynamic mobile application that empowers users to make informed travel decisions effortlessly. Users can find the nearest energy stations within a 10-mile radius of their location, or generate custom travel routes with relevant stations plotted directly along their path. By supporting both traditional gas stations and EV charging stations in a unified, synchronized interface, the app allows commuters to compare real-time prices, check charger types, and launch turn-by-turn navigation to their chosen stop with a single tap.
