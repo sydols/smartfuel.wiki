@@ -5,6 +5,7 @@ This document provides a comprehensive overview of the architecture of the Smart
 
 ### Architecture Diagram
 
+<img width="960" height="540" alt="Untitled presentation" src="https://github.com/user-attachments/assets/3ed9daed-b696-434f-8ee4-b6dd51a6599e" />
 
 ---
 
