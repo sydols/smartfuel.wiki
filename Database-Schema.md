@@ -4,7 +4,8 @@
 Detail the structure of the Firestore database used in the SmartFuel app. This database manages user authentication data, personal vehicle preferences (like MPG and fuel type), and tracks user engagement metrics directly within the user document.
 
 ### Database Diagram
-*[Insert visual Database Diagram here]* *(A visual representation showing the `users` collection and how the FlutterFlow frontend reads/writes to these documents.)*
+
+<img width="960" height="540" alt="SmartFuel Wiki Diagrams" src="https://github.com/user-attachments/assets/ca8bf73c-c789-4712-acb5-b4592c9425d5" />
 
 ---
 
