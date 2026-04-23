@@ -14,7 +14,6 @@ This document provides a comprehensive overview of the architecture of the Smart
 The frontend of the SmartFuel app is built primarily using **FlutterFlow**, allowing for rapid, visually consistent UI development, modular component design, and robust local state management. The frontend heavily relies on custom Dart logic to bridge the gap between raw API data and the user interface.
 
 **Major Components**
-* **Split-Screen Interactive UI:** The core experience relies on a synchronized layout featuring a dynamic Google Map widget (for visual route plotting and station pins) and a customized ListView (displaying detailed station cards). 
 * **State Management:** The app utilizes Page State and App State variables extensively to manage user vehicle preferences (Gas, EV, or Hybrid), store temporary geographic coordinates, and hold the `finalStationsList` JSON arrays that populate the UI.
 * **Custom Dart Functions:** To bypass standard UI limitations, custom Dart code is used for heavy data manipulation, including:
   * Fuzzy string matching and string normalization (merging Google Places addresses with SheetDB pricing addresses).
