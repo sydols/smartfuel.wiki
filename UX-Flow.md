@@ -6,6 +6,10 @@ The purpose of the UX Flow section is to provide a clear, structured outline of 
 ---
 
 ### Wireframes & App Screens
+**Wireframe**
+
+<img width="1932" height="1527" alt="Smart Fuel E" src="https://github.com/user-attachments/assets/a11cc52a-41a2-4022-98ec-f2345dfb900e" />
+
 **Sign-Up Screen**
 
 <img width="193" height="429" alt="Screenshot 2026-04-16 at 11 57 51 AM" src="https://github.com/user-attachments/assets/65230aec-91df-497c-946d-99d0346e8b76" />
