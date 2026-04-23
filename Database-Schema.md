@@ -5,7 +5,7 @@ Detail the structure of the Firestore database used in the SmartFuel app. This d
 
 ### Database Diagram
 
-<img width="960" height="540" alt="SmartFuel Wiki Diagrams" src="https://github.com/user-attachments/assets/ca8bf73c-c789-4712-acb5-b4592c9425d5" />
+<img width="960" height="540" alt="Untitled presentation (1)" src="https://github.com/user-attachments/assets/bf6e6ba4-69f9-4d71-bfe1-54dd7c369ef0" />
 
 ---
 
